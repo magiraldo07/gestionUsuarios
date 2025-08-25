@@ -1,0 +1,39 @@
+@startuml Restaurante
+
+class Usuario {
+    int id
+    String nombre
+    String nombreUsuario
+    String password
+    Rol rol
+}
+
+class Accion {
+    String descripcion
+    LocalDateTime fecha
+}
+
+class Historial {
+    int MAX_ACCIONES = 100
+    Accion[] acciones
+    int cantidadAcciones = 0
+}
+
+enum Rol {
+    ADMIN
+    ESTANDAR
+}
+
+class SistemaGestionUsuarios {
+    Usuario[] usuarios
+    int MAX_USUARIOS = 50
+    int cantidadUsuarios = 0
+}
+
+SistemaGestionUsuarios "1" -- "0..*" Usuario
+Usuario *-- Historial
+Historial "1" -- "0..*" Accion
+Accion --> Usuario
+Usuario --> Rol
+
+@enduml
